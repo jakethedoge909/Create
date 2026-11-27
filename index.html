@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="Design menus offline. Upload a screenshot and recreate with AI. Generate Frida JS, ImGui, HTML templates." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Menu Designer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="logo"><span>🎛️</span><h1>Menu Designer</h1></div>
+      <div class="header-actions">
+        <button id="installBtn" class="btn secondary" hidden>Install App</button>
+        <button id="genBtn" class="btn primary">Generate Code</button>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="design">Design</button>
+      <button class="tab" data-tab="recreate">Recreate from Image</button>
+      <button class="tab" data-tab="export">Export</button>
+    </div>
+
+    <!-- DESIGN TAB (offline) -->
+    <section id="tab-design" class="tab-panel">
+      <div class="toolbar">
+        <button class="tool" data-type="category">📁 Category</button>
+        <button class="tool" data-type="button">🔘 Button</button>
+        <button class="tool" data-type="toggle">🔀 Toggle</button>
+        <button class="tool" data-type="slider">🎚️ Slider</button>
+        <button class="tool" data-type="mod">🧩 Mod</button>
+        <button id="clearBtn" class="tool danger">Clear</button>
+      </div>
+
+      <div class="row">
+        <label>Title</label>
+        <input type="text" id="menuTitle" value="My Menu" />
+        <label>Style</label>
+        <select id="menuStyle">
+          <option value="imgui">ImGui</option>
+          <option value="holdable">Holdable / Radial</option>
+          <option value="list">List</option>
+          <option value="frida">Frida Overlay</option>
+        </select>
+      </div>
+
+      <div id="canvas" class="canvas">
+        <div class="empty">Add elements above — works offline</div>
+      </div>
+    </section>
+
+    <!-- RECREATE FROM IMAGE TAB -->
+    <section id="tab-recreate" class="tab-panel hidden">
+      <div class="card">
+        <p class="hint">Upload a screenshot of any menu. AI will try to recreate the layout, colors, background and theme using your OpenAI key.</p>
+        <input type="file" id="imgInput" accept="image/*" />
+        <div id="imgPreview" class="img-preview hidden"></div>
+        <label>Your question / instructions (optional)</label>
+        <textarea id="recreatePrompt" rows="2" placeholder="Recreate this menu as closely as possible including colors and background..."></textarea>
+        <label>OpenAI API Key</label>
+        <input type="password" id="apiKeyRecreate" placeholder="sk-..." />
+        <button id="recreateBtn" class="btn primary large">Recreate Menu with AI</button>
+        <div id="recreateStatus" class="status"></div>
+      </div>
+    </section>
+
+    <!-- EXPORT / GENERATE TAB -->
+    <section id="tab-export" class="tab-panel hidden">
+      <div class="card">
+        <label>OpenAI API Key</label>
+        <input type="password" id="apiKeyGen" placeholder="sk-..." />
+        <label>Output Format</label>
+        <select id="targetLang">
+          <option value="frida">Frida JavaScript (menu creator)</option>
+          <option value="imgui-cpp">ImGui C++</option>
+          <option value="html">HTML + CSS + JS</option>
+          <option value="react">React</option>
+          <option value="lua">Lua</option>
+        </select>
+        <button id="runGenBtn" class="btn primary large">Generate Template Code</button>
+        <div id="genStatus" class="status"></div>
+        <pre id="codeOut" class="code hidden"></pre>
+        <button id="copyBtn" class="btn secondary hidden">Copy Code</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
